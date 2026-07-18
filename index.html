@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Horizon Gate Trading LLC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --green: #00ff7f;
+    --white: #ffffff;
+    --silver: #dfe6eb;
+    --bg-dark: #020408;
+    --glass: rgba(5, 6, 8, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --gold: #f5c15c;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* RESET & BASE */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", sans-serif; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg-dark);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* DIRECTION-BASED FONTS AND ALIGNMENTS */
+html[dir="rtl"] * { font-family: "Tajawal", "Cairo", sans-serif; }
+html[dir="rtl"] .section-title::after { left: auto; right: 0; }
+html[dir="rtl"] .close-btn { float: left; }
+html[dir="rtl"] .mobile-menu { right: -280px; left: auto; border-left: 1px solid var(--glass-border); border-right: none; }
+html[dir="rtl"] .mobile-menu.open { right: auto; left: 0; }
+
+/* BACKGROUND */
+.bg {
+    position: fixed; inset: 0; z-index: -3;
+    background: url("https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1920") center/cover no-repeat;
+}
+.bg-overlay {
+    position: fixed; inset: 0; z-index: -2;
+    background: linear-gradient(180deg, rgba(2,4,8,0.5) 0%, rgba(2,4,8,0.95) 100%);
+}
+
+/* HEADER */
+header {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 15px 0; z-index: 10;
+}
+.header-inner {
+    width: 92%; max-width: 1200px; margin: auto;
+    background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-radius: 50px; padding: 10px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+.logo { display: flex; align-items: center; gap: 12px; color: var(--white); text-decoration: none; }
+.logo-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+    animation: glow 2s infinite ease-in-out;
+}
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(245, 193, 92, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(245, 193, 92, 0.8); }
+}
+.nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+.nav-links a { color: var(--silver); text-decoration: none; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+.nav-links a:hover { color: var(--green); text-shadow: 0 0 8px rgba(0, 255, 127, 0.6); }
+
+/* LANGUAGE SWITCHER */
+.lang-switch {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    color: var(--gold);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.lang-switch:hover { background: var(--gold); color: #020408; }
+
+/* BUTTONS */
+.btn {
+    padding: 8px 18px; border-radius: 30px;
+    border: 1px solid var(--green); color: var(--green);
+    background: transparent; cursor: pointer; transition: var(--transition);
+    font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+}
+.btn:hover { background: rgba(0, 255, 127, 0.1); transform: translateY(-2px); }
+.btn-primary { background: var(--green); color: #020408; border: none; font-weight: 600; }
+.btn-primary:hover { background: #00e672; box-shadow: 0 0 15px rgba(0, 255, 127, 0.4); transform: translateY(-2px); }
+.btn-secondary { border-color: var(--gold); color: var(--gold); }
+.btn-secondary:hover { background: rgba(245, 193, 92, 0.1); }
+
+/* MOBILE MENU */
+.hamburger { display: none; color: var(--green); cursor: pointer; font-size: 26px; }
+.mobile-menu {
+    position: fixed; top: 0; right: -280px; width: 260px; height: 100%;
+    background: rgba(2, 4, 8, 0.95); backdrop-filter: blur(20px);
+    padding: 30px 20px; transition: var(--transition); z-index: 20;
+    display: flex; flex-direction: column; gap: 15px;
+}
+.mobile-menu.open { right: 0; box-shadow: -5px 0 25px rgba(0,0,0,0.5); }
+.mobile-menu .close-menu { align-self: flex-end; font-size: 28px; color: var(--green); cursor: pointer; margin-bottom: 20px; }
+.mobile-menu a { display: block; padding: 10px; color: var(--white); text-decoration: none; font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+@media(max-width: 950px) {
+    .nav-links, header .btn-primary { display: none; }
+    .hamburger { display: block; }
+}
+
+/* SECTIONS */
+section { padding: 140px 0 70px; }
+.container { width: 92%; max-width: 1200px; margin: auto; }
+.hero-title { font-size: 3rem; font-weight: 800; color: var(--white); margin-bottom: 15px; text-shadow: 0 0 12px rgba(0,255,127,0.2); line-height: 1.2; }
+.hero-sub { color: var(--green); font-size: 1.2rem; margin-bottom: 30px; font-weight: 300; }
+.hero-actions { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; }
+.stats { display: flex; gap: 40px; flex-wrap: wrap; margin-bottom: 40px; background: rgba(255,255,255,0.02); padding: 20px; border-radius: 15px; border: 1px solid var(--glass-border); width: fit-content; }
+.stat-item { display: flex; flex-direction: column; }
+.stat-value { font-size: 2.2rem; font-weight: 700; color: var(--green); text-shadow: 0 0 10px rgba(0,255,127,0.3); }
+.stat-label { color: var(--silver); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+/* TRUST LOGOS SECTION */
+.trust-badges {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.trust-title { font-size: 0.85rem; color: #718096; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
+.badge-grid { display: flex; gap: 30px; flex-wrap: wrap; align-items: center; opacity: 0.6; }
+.badge-item { background: rgba(255,255,255,0.05); padding: 10px 20px; border-radius: 8px; font-size: 0.9rem; border: 1px solid var(--glass-border); color: var(--silver); }
+
+.section-title { font-size: 2.2rem; margin-bottom: 30px; text-shadow: 0 0 8px rgba(0,255,127,0.3); position: relative; padding-bottom: 10px; }
+.section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--green); border-radius: 2px; }
+
+/* AUTO-GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    padding: 25px; border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    transition: var(--transition);
+    display: flex; flex-direction: column; gap: 10px;
+}
+.card h3 { font-size: 1.25rem; color: var(--white); letter-spacing: 0.5px; }
+.card p { color: #a0aec0; font-size: 0.95rem; line-height: 1.5; }
+.card:hover { transform: translateY(-6px); border-color: rgba(0, 255, 127, 0.4); box-shadow: 0 10px 25px rgba(0, 255, 127, 0.15); }
+
+/* MODAL */
+.modal {
+    position: fixed; inset: 0; background: rgba(2, 4, 8, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; z-index: 30;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.modal.open { opacity: 1; pointer-events: auto; }
+.modal-content {
+    width: 90%; max-width: 550px; background: #0b0f19;
+    padding: 30px; border-radius: 20px; color: var(--white);
+    border: 1px solid var(--glass-border);
+    transform: scale(0.9); transition: transform 0.3s ease;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+.modal.open .modal-content { transform: scale(1); }
+.close-btn { float: right; font-size: 28px; cursor: pointer; color: #a0aec0; transition: var(--transition); line-height: 20px; }
+.close-btn:hover { color: var(--green); }
+.modal h2 { margin-bottom: 20px; font-size: 1.6rem; color: var(--white); }
+.modal-content input,
+.modal-content textarea {
+    width: 100%; margin-bottom: 15px; padding: 12px 16px;
+    border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(2, 4, 8, 0.6); color: var(--white); font-size: 0.95rem;
+    transition: var(--transition);
+}
+.modal-content input:focus,
+.modal-content textarea:focus { outline: none; border-color: var(--green); background: rgba(2, 4, 8, 0.9); box-shadow: 0 0 10px rgba(0, 255, 127, 0.2); }
+.modal-content textarea { height: 120px; resize: vertical; }
+.form-msg { margin-top: 10px; font-size: 0.95rem; color: var(--green); font-weight: 500; }
+
+/* BACK TO TOP */
+#backToTop {
+    position: fixed; right: 25px; bottom: 25px;
+    width: 45px; height: 45px; border-radius: 50%;
+    background: var(--glass); border: 1px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--green); opacity: 0; pointer-events: none;
+    transition: var(--transition); z-index: 15; font-weight: bold;
+}
+#backToTop.show { opacity: 1; pointer-events: auto; }
+
+/* LOADER */
+#loader {
+    position: fixed; inset: 0; background: #020408; z-index: 50;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* FOOTER */
+footer {
+    padding: 50px 0 20px;
+    background: #040710;
+    border-top: 1px solid var(--glass-border);
+    margin-top: 60px;
+}
+.footer-inner {
+    display: grid; gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin-bottom: 40px;
+}
+.footer-title { font-size: 1.1rem; margin-bottom: 15px; font-weight: 600; color: var(--white); }
+.footer-text { font-size: 0.9rem; color: #a0aec0; }
+.footer-list { list-style: none; font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px; }
+.footer-list a { color: #a0aec0; text-decoration: none; transition: var(--transition); cursor: pointer; }
+.footer-list a:hover { color: var(--green); padding-left: 5px; }
+.footer-bottom {
+    padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center; font-size: 0.85rem; color: #718096;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;
+}
+.footer-legal-links { display: flex; gap: 20px; }
+.footer-legal-links a { color: #718096; text-decoration: none; cursor: pointer; transition: var(--transition); }
+.footer-legal-links a:hover { color: var(--green); }
+</style>
+<!-- Google Fonts for Arabic Prettiness -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="logo-icon" style="width:60px; height:60px; font-size: 1.2rem; color: var(--green);"><span>HG</span></div>
+    <p style="margin-top:15px; color: var(--green); letter-spacing: 2px;">LOADING...</p>
+</div>
+
+<!-- BACKGROUND -->
+<div class="bg"></div>
+<div class="bg-overlay"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <div class="close-menu" onclick="toggleMobile(false)">×</div>
+    <a onclick="scrollToSection('home');toggleMobile(false)" data-key="nav-home">Home</a>
+    <a onclick="scrollToSection('services');toggleMobile(false)" data-key="nav-services">Services</a>
+    <a onclick="scrollToSection('industries');toggleMobile(false)" data-key="nav-industries">Industries</a>
+    <a onclick="openModal('rfqModal');toggleMobile(false)" data-key="btn-rfq">Submit RFQ</a>
+    <a onclick="openModal('supplierModal');toggleMobile(false)" data-key="nav-supplier">Supplier</a>
+    <a onclick="openModal('buyerModal');toggleMobile(false)" data-key="nav-buyer">Buyer</a>
+    <a onclick="openModal('contactModal');toggleMobile(false)" data-key="nav-contact">Contact</a>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <a class="logo" href="#home">
+            <div class="logo-icon"><span>HG</span></div>
+            <div>
+                <div style="font-weight:700; font-size:1.05rem;" data-key="brand-name">Horizon Gate Trading LLC</div>
+                <small style="color:#a0aec0; display:block; margin-top:1px;" data-key="brand-sub">Connecting Businesses · Building Trust</small>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a onclick="scrollToSection('home')" data-key="nav-home">Home</a></li>
+            <li><a onclick="scrollToSection('services')" data-key="nav-services">Services</a></li>
+            <li><a onclick="scrollToSection('industries')" data-key="nav-industries">Industries</a></li>
+            <li><a onclick="openModal('supplierModal')" data-key="nav-supplier">Supplier</a></li>
+            <li><a onclick="openModal('buyerModal')" data-key="nav-buyer">Buyer</a></li>
+            <li><a onclick="openModal('contactModal')" data-key="nav-contact">Contact</a></li>
+        </ul>
+
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">العربية</button>
+            <button class="btn btn-primary" onclick="openModal('rfqModal')" data-key="btn-rfq">Submit RFQ</button>
+            <div class="hamburger" onclick="toggleMobile(true)">☰</div>
+        </div>
+    </div>
+</header>
+
+<!-- HOME -->
+<section id="home">
+    <div class="container">
+        <h1 class="hero-title" data-key="hero-title">Premium Global Sourcing &<br>Procurement Hub</h1>
+        <p class="hero-sub" data-key="hero-sub">
+            Horizon Gate Trading LLC connects Oman, GCC, Africa and Asia through seamless logistics.
+        </p>
+
+        <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openModal('rfqModal')" data-key="btn-rfq">Submit RFQ</button>
+            <a href="assets/company-profile.pdf" download class="btn btn-secondary" data-key="btn-profile">📥 Download Company Profile</a>
+            <button class="btn" onclick="scrollToSection('services')" data-key="btn-explore">Explore Services</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item"><span class="stat-value" data-counter="128">0</span><span class="stat-label" data-key="stat-rfq">RFQs</span></div>
+            <div class="stat-item"><span class="stat-value" data-counter="42">0</span><span class="stat-label" data-key="stat-sup">Suppliers</span></div>
+            <div class="stat-item"><span class="stat-value" data-counter="19">0</span><span class="stat-label" data-key="stat-proj">Projects</span></div>
+        </div>
+
+        <div class="trust-badges">
+            <div class="trust-title" data-key="trust-title">Compliance & Global Networks</div>
+            <div class="badge-grid">
+                <div class="badge-item" data-key="badge-1">Oman Chamber of Commerce Certified</div>
+                <div class="badge-item" data-key="badge-2">ISO 9001:2015 Compliant</div>
+                <div class="badge-item" data-key="badge-3">Joint Supplier Registration System (JSRS)</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="container">
+        <h2 class="section-title" data-key="title-services">Core Services</h2>
+        <div class="grid" id="servicesGrid">
+            <!-- Dynamically populated via script for clean translations -->
+        </div>
+    </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+    <div class="container">
+        <h2 class="section-title" data-key="title-industries">Industries We Serve</h2>
+        <div class="grid" id="industriesGrid">
+            <!-- Dynamically populated via script -->
+        </div>
+    </div>
+</section>
+
+<!-- MODALS -->
+<div class="modal" id="rfqModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('rfqModal')">×</span>
+        <h2 data-key="m-rfq-title">Submit RFQ</h2>
+        <form onsubmit="return submitForm(event,'rfqMsg')">
+            <input required placeholder="Company Name" data-placeholder="p-company">
+            <input required placeholder="Contact Person" data-placeholder="p-person">
+            <input required type="email" placeholder="Email" data-placeholder="p-email">
+            <textarea required placeholder="RFQ Details" data-placeholder="p-details"></textarea>
+            <button class="btn btn-primary" data-key="btn-submit">Submit</button>
+            <div id="rfqMsg" class="form-msg"></div>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="supplierModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('supplierModal')">×</span>
+        <h2 data-key="m-sup-title">Supplier Registration</h2>
+        <form onsubmit="return submitForm(event,'supplierMsg')">
+            <input required placeholder="Company Name" data-placeholder="p-company">
+            <input required type="email" placeholder="Email" data-placeholder="p-email">
+            <textarea required placeholder="Product Categories" data-placeholder="p-categories"></textarea>
+            <button class="btn btn-primary" data-key="btn-reg">Register</button>
+            <div id="supplierMsg" class="form-msg"></div>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="buyerModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('buyerModal')">×</span>
+        <h2 data-key="m-buy-title">Buyer Registration</h2>
+        <form onsubmit="return submitForm(event,'buyerMsg')">
+            <input required placeholder="Company Name" data-placeholder="p-company">
+            <input required type="email" placeholder="Email" data-placeholder="p-email">
+            <textarea required placeholder="Procurement Needs" data-placeholder="p-needs"></textarea>
+            <button class="btn btn-primary" data-key="btn-reg">Register</button>
+            <div id="buyerMsg" class="form-msg"></div>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="contactModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('contactModal')">×</span>
+        <h2 data-key="m-con-title">Contact Us</h2>
+        <form onsubmit="return submitForm(event,'contactMsg')">
+            <input required placeholder="Your Name" data-placeholder="p-name">
+            <input required type="email" placeholder="Email" data-placeholder="p-email">
+            <textarea required placeholder="Message" data-placeholder="p-msg"></textarea>
+            <button class="btn btn-primary" data-key="btn-send">Send Message</button>
+            <div id="contactMsg" class="form-msg"></div>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="privacyModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('privacyModal')">×</span>
+        <h2 data-key="m-priv-title">Privacy Policy</h2>
+        <p style="font-size:0.95rem; color:#a0aec0;" data-key="m-priv-body">Horizon Gate Trading LLC is committed to protecting your data under GCC laws.</p>
+    </div>
+</div>
+
+<div class="modal" id="termsModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('termsModal')">×</span>
+        <h2 data-key="m-terms-title">Terms & Conditions</h2>
+        <p style="font-size:0.95rem; color:#a0aec0;" data-key="m-terms-body">Contracts are subject to Incoterms 2020 and the jurisdiction of the Sultanate of Oman.</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container footer-inner">
+        <div>
+            <div class="footer-title" data-key="brand-name">Horizon Gate Trading LLC</div>
+            <p class="footer-text" data-key="footer-desc">Oman-based global trading hub connecting GCC, Africa and Asia corridors.</p>
+        </div>
+        <div>
+            <div class="footer-title" data-key="f-links">Quick Links</div>
+            <ul class="footer-list">
+                <li><a onclick="scrollToSection('home')" data-key="nav-home">Home</a></li>
+                <li><a onclick="scrollToSection('services')" data-key="nav-services">Services</a></li>
+                <li><a onclick="scrollToSection('industries')" data-key="nav-industries">Industries</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="footer-title" data-key="f-contact">Contact Channels</div>
+            <p class="footer-text" id="footerContact">
+                General: info@horizongate-trading.com<br>
+                Procurement: rfq@horizongate-trading.com<br>
+                Location: Muscat, Sultanate of Oman
+            </p>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <div data-key="f-rights">© Horizon Gate Trading LLC – Connecting Businesses · Building Trust</div>
+        <div class="footer-legal-links">
+            <a onclick="openModal('privacyModal')" data-key="m-priv-title">Privacy Policy</a>
+            <a onclick="openModal('termsModal')" data-key="m-terms-title">Terms of Service</a>
+        </div>
+    </div>
+</footer>
+
+<div id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+// TRANSLATION DATABASE
+const langData = {
+    en: {
+        "brand-name": "Horizon Gate Trading LLC",
+        "brand-sub": "Connecting Businesses · Building Trust",
+        "nav-home": "Home", "nav-services": "Services", "nav-industries": "Industries",
+        "nav-supplier": "Supplier", "nav-buyer": "Buyer", "nav-contact": "Contact",
+        "btn-rfq": "Submit RFQ", "btn-profile": "📥 Download Company Profile", "btn-explore": "Explore Services",
+        "hero-title": "Premium Global Sourcing &<br>Procurement Hub",
+        "hero-sub": "Horizon Gate Trading LLC connects Oman, GCC, Africa and Asia through seamless logistics.",
+        "stat-rfq": "RFQs", "stat-sup": "Suppliers", "stat-proj": "Projects",
+        "trust-title": "Compliance & Global Networks",
+        "badge-1": "Oman Chamber of Commerce Certified", "badge-2": "ISO 9001:2015 Compliant", "badge-3": "Joint Supplier Registration System (JSRS)",
+        "title-services": "Core Services", "title-industries": "Industries We Serve",
+        "m-rfq-title": "Submit RFQ", "m-sup-title": "Supplier Registration", "m-buy-title": "Buyer Registration", "m-con-title": "Contact Us",
+        "btn-submit": "Submit", "btn-reg": "Register", "btn-send": "Send Message",
+        "p-company": "Company Name", "p-person": "Contact Person", "p-email": "Email", "p-details": "RFQ Details", "p-categories": "Product Categories", "p-needs": "Procurement Needs", "p-name": "Your Name", "p-msg": "Message",
+        "m-priv-title": "Privacy Policy", "m-priv-body": "Horizon Gate Trading LLC is committed to protecting your data under GCC laws.",
+        "m-terms-title": "Terms & Conditions", "m-terms-body": "Contracts are subject to Incoterms 2020 and the jurisdiction of the Sultanate of Oman.",
+        "footer-desc": "Oman-based global trading hub connecting GCC, Africa and Asia corridors.",
+        "f-links": "Quick Links", "f-contact": "Contact Channels", "f-rights": "© Horizon Gate Trading LLC – Building Trust"
+    },
+    ar: {
+        "brand-name": "بوابة الأفق للتجارة ش.م.م",
+        "brand-sub": "ربط الشركات · بناء الثقة",
+        "nav-home": "الرئيسية", "nav-services": "خدماتنا", "nav-industries": "القطاعات",
+        "nav-supplier": "الموردين", "nav-buyer": "المشترين", "nav-contact": "اتصل بنا",
+        "btn-rfq": "تقديم طلب استعراض أسعار", "btn-profile": "📥 تحميل ملف الشركة", "btn-explore": "اكتشف خدماتنا",
+        "hero-title": "المركز المتميز للتوريد<br>والشراء العالمي",
+        "hero-sub": "تربط شركة بوابة الأفق للتجارة بين عمان ودول مجلس التعاون الخليجي وأفريقيا وآسيا من خلال خدمات لوجستية سلسة.",
+        "stat-rfq": "طلبات الأسعار", "stat-sup": "الموردين", "stat-proj": "المشاريع",
+        "trust-title": "الامتثال والشبكات العالمية",
+        "badge-1": "معتمد من غرفة تجارة وصناعة عمان", "badge-2": "متوافق مع مواصفات آيزو 9001:2015", "badge-3": "نظام تسجيل الموردين المشترك (JSRS)",
+        "title-services": "خدماتنا الأساسية", "title-industries": "القطاعات التي نخدمها",
+        "m-rfq-title": "تقديم طلب RFQ", "m-sup-title": "تسجيل الموردين", "m-buy-title": "تسجيل المشترين", "m-con-title": "اتصل بنا",
+        "btn-submit": "إرسال", "btn-reg": "تسجيل", "btn-send": "إرسال الرسالة",
+        "p-company": "اسم الشركة", "p-person": "الشخص المسؤول", "p-email": "البريد الإلكتروني", "p-details": "تفاصيل الطلب", "p-categories": "فئات المنتجات", "p-needs": "الاحتياجات الشرائية", "p-name": "اسمك", "p-msg": "الرسالة",
+        "m-priv-title": "سياسة الخصوصية", "m-priv-body": "تلتزم شركة بوابة الأفق للتجارة بحماية بياناتك التجارية بموجب قوانين مجلس التعاون الخليجي.",
+        "m-terms-title": "الشروط والأحكام", "m-terms-body": "تخضع جميع العقود التجارية لمصطلحات التجارة الدولية (Incoterms 2020) ولاختصاص محاكم سلطنة عمان.",
+        "footer-desc": "مركز تجاري عالمي مقره سلطنة عمان يربط بين ممرات دول مجلس التعاون الخليجي وأفريقيا وآسيا.",
+        "f-links": "روابط سريعة", "f-contact": "قنوات التواصل", "f-rights": "© بوابة الأفق للتجارة – بناء الثقة"
+    }
+};
+
+const services = {
+    en: [
+        {t:"Global Sourcing", d:"End-to-end sourcing from vetted suppliers across GCC, Africa and Asia."},
+        {t:"Strategic Procurement", d:"RFQ management, bid evaluation and contract support for projects."},
+        {t:"Logistics Coordination", d:"Port-to-site logistics, multimodal transport and tracking."},
+        {t:"Vendor Verification", d:"Compliance checks and risk assessment for suppliers."},
+        {t:"Project Support", d:"Material planning and coordination with EPC teams."},
+        {t:"Custom Solutions", d:"Tailored trading solutions for unique business needs."}
+    ],
+    ar: [
+        {t:"التوريد العالمي", d:"مصادر توريد متكاملة من موردين معتمدين في الخليج وأفريقيا وآسيا."},
+        {t:"المشتريات الاستراتيجية", d:"إدارة طلبات الأسعار، تقييم العطاءات ودعم العقود للمشاريع."},
+        {t:"التنسيق اللوجستي", d:"الخدمات اللوجستية من الميناء للموقع، والنقل متعدد الوسائط."},
+        {t:"التحقق من الموردين", d:"فحوصات الامتثال وتقييم المخاطر للموردين والشركاء."},
+        {t:"دعم المشاريع", d:"تخطيط المواد والتنسيق الكامل مع فرق الهندسة والمقاولات."},
+        {t:"الحلول المخصصة", d:"حلول تجارية وتوريدية مصممة خصيصاً لتلبية احتياجاتك الفريدة."}
+    ]
+};
+
+const industries = {
+    en: [
+        {t:"Oil & Gas", d:"Valves, pipes, fittings, instrumentation and safety equipment."},
+        {t:"Construction", d:"Civil materials, structural steel, electrical and mechanical supplies."},
+        {t:"Manufacturing", d:"Industrial machinery, spare parts, tools and consumables."},
+        {t:"Power & Utilities", d:"Cables, switchgear, transformers and control systems."},
+        {t:"Safety & PPE", d:"Personal protective equipment and site safety solutions."},
+        {t:"General Trading", d:"Consumer goods, packaging and general trading items."}
+    ],
+    ar: [
+        {t:"النفط والغاز", d:"الصمامات، الأنابيب، أدوات القياس الدقيقة ومعدات السلامة."},
+        {t:"الإنشاءات والبنية التحتية", d:"المواد المدنية، الحديد الإنشائي، والإمدادات الكهربائية والميكانيكية."},
+        {t:"التصنيع والإنتاج الصناعي", d:"الآلات الصناعية، قطع الغيار، الأدوات والمواد الاستهلاكية."},
+        {t:"الطاقة والمرافق", d:"الكابلات، أجهزة المفاتيح الكهربائية، المحولات وأنظمة التحكم."},
+        {t:"السلامة ومعدات PPE", d:"معدات الحماية الشخصية وحلول السلامة المهنية للمواقع."},
+        {t:"التجارة العامة", d:"السلع الاستهلاكية، مواد التعبئة والتغليف والمواد التجارية العامة."}
+    ]
+};
+
+let currentLang = "en";
+
+function renderDynamicGrids(lang) {
+    const sGrid = document.getElementById("servicesGrid");
+    sGrid.innerHTML = services[lang].map(s => `<div class="card"><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+   
+    const iGrid = document.getElementById("industriesGrid");
+    iGrid.innerHTML = industries[lang].map(i => `<div class="card"><h3>${i.t}</h3><p>${i.d}</p></div>`).join('');
+}
+
+function toggleLanguage() {
+    currentLang = currentLang === "en" ? "ar" : "en";
+    document.documentElement.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+    document.documentElement.setAttribute("lang", currentLang);
+   
+    document.getElementById("langBtn").textContent = currentLang === "ar" ? "English" : "العربية";
+   
+    // Update Text Content
+    document.querySelectorAll("[data-key]").forEach(el => {
+        const key = el.getAttribute("data-key");
+        if(langData[currentLang][key]) el.innerHTML = langData[currentLang][key];
+    });
+
+    // Update Placeholders
+    document.querySelectorAll("[data-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-placeholder");
+        if(langData[currentLang][key]) el.setAttribute("placeholder", langData[currentLang][key]);
+    });
+
+    // Contact info block specific update
+    const contactBlock = document.getElementById("footerContact");
+    if(currentLang === 'ar') {
+        contactBlock.innerHTML = `العام: info@horizongate-trading.com<br>طلبات الأسعار: rfq@horizongate-trading.com<br>الموقع: مسقط، سلطنة عمان`;
+    } else {
+        contactBlock.innerHTML = `General: info@horizongate-trading.com<br>Procurement: rfq@horizongate-trading.com<br>Location: Muscat, Sultanate of Oman`;
+    }
+
+    renderDynamicGrids(currentLang);
+}
+
+// Initial Render
+renderDynamicGrids("en");
+
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+    loader.style.opacity = "0";
+    setTimeout(() => loader.style.visibility = "hidden", 500);
+});
+
+function toggleMobile(open){ document.getElementById("mobileMenu").classList.toggle("open", open); }
+function scrollToSection(id){
+    const el = document.getElementById(id);
+    if(el){ window.scrollTo({top: el.offsetTop - 90, behavior: 'smooth'}); }
+}
+function openModal(id){ document.getElementById(id).classList.add("open"); }
+function closeModal(id){ document.getElementById(id).classList.remove("open"); }
+document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(modal.id); });
+});
+window.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') { document.querySelectorAll('.modal.open').forEach(modal => closeModal(modal.id)); }
+});
+
+const startCounter = (el) => {
+    let target = +el.dataset.counter;
+    let count = 0;
+    let step = Math.ceil(target / 40);
+    let interval = setInterval(() => {
+        count += step;
+        if(count >= target){ count = target; clearInterval(interval); }
+        el.textContent = count;
+    }, 40);
+};
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting) { startCounter(entry.target); observer.unobserve(entry.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll(".stat-value").forEach(el => observer.observe(el));
+
+window.addEventListener("scroll", () => {
+    const btn = document.getElementById("backToTop");
+    if(window.scrollY > 400) btn.classList.add("show");
+    else btn.classList.remove("show");
+});
+
+function submitForm(e, id){
+    e.preventDefault();
+    const form = e.target;
+    document.getElementById(id).innerHTML = currentLang === 'ar' ? "✔ تم التقديم بنجاح" : "✔ Submitted Successfully";
+    setTimeout(() => { form.reset(); document.getElementById(id).innerHTML = ""; }, 3000);
+    return false;
+}
+</script>
+</body>
+</html>
